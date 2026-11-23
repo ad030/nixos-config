@@ -13,6 +13,11 @@
           "flakes"
         ];
         auto-optimise-store = true;
+
+        # make downloads and rebuilds faster
+        http2 = false;
+        http-connections = 64;
+        max-substitution-jobs = 32;
       };
 
       # automatic garbage collection
