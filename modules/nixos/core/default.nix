@@ -18,7 +18,6 @@
         network
         package-caches
         nix-settings
-        fonts
         users-settings
         ssh
         security

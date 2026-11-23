@@ -14,6 +14,7 @@
       imports = with config.flake.modules.nixos; [
         core
 
+        fonts
         overlays-desktop
         display-manager
         file-manager
