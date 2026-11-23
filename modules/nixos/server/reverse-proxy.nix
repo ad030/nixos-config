@@ -3,23 +3,31 @@
   ...
 }:
 {
-  flake.modules.nixos.reverse-proxy = {
-    services.nginx = {
-      enable = true;
-      recommendedProxySettings = true;
-      recommendedGzipSettings = true;
-      recommendedOptimisation = true;
-      recommendedTlsSettings = true;
+  flake.modules.nixos.reverse-proxy =
+    {
+      pkgs,
+      ...
+    }:
+    {
+      services.nginx = {
+        enable = true;
 
-      # max amount of data allowed to be sent
-      clientMaxBodySize = "100M";
-    };
+        package = pkgs.nginxMainline;
 
-    networking.firewall = {
-      allowedTCPPorts = [
-        80
-        443
-      ];
+        recommendedProxySettings = true;
+        recommendedGzipSettings = true;
+        recommendedOptimisation = true;
+        recommendedTlsSettings = true;
+
+        # max amount of data allowed to be sent
+        clientMaxBodySize = "100M";
+      };
+
+      networking.firewall = {
+        allowedTCPPorts = [
+          80
+          443
+        ];
+      };
     };
-  };
 }
