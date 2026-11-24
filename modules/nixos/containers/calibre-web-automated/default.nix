@@ -70,6 +70,9 @@ in
             "/" = {
               proxyPass = backend;
               recommendedProxySettings = true;
+              extraConfig = ''
+                client_max_body_size 500M;
+              '';
             };
           };
 
@@ -123,7 +126,7 @@ in
             environment = {
               PUID = "0";
               PGID = "0";
-              TZ = "Canada/Eastern";
+              TZ = "America/Toronto";
               CWA_PORT_OVERRIDE = "8083";
             };
             autoStart = true;

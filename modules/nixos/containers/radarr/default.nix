@@ -117,7 +117,7 @@ in
             environment = {
               PUID = "0";
               PGID = "0";
-              TZ = "Canada/Eastern";
+              TZ = "America/Toronto";
             };
             environmentFile = [
               "${osConfig.sops.secrets."radarr/env".path}"

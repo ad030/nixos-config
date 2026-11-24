@@ -4,7 +4,7 @@
   ...
 }@top:
 let
-  serviceName = "paperless-ngx";
+  serviceName = "paperless";
   uid = 2070;
 
   # https://github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx/versions?filters%5Bversion_type%5D=tagged
@@ -66,6 +66,10 @@ in
             "/" = {
               proxyPass = backend;
               recommendedProxySettings = true;
+              proxyWebsockets = true;
+              extraConfig = ''
+                client_max_body_size 500M;
+              '';
               # extraConfig = auth.appendProtect "";
             };
             # "/tinyauth" = auth.locationConfig;
@@ -80,13 +84,18 @@ in
         ${directories.consume}.d = {
           user = serviceName;
           group = serviceName;
-          mode = 0766;
+          mode = "0770";
         };
         ${directories.export}.d = {
           user = serviceName;
           group = serviceName;
-          mode = 0750;
+          mode = "0750";
         };
+      };
+
+      sops.secrets."paperless/env" = {
+        sopsFile = "${self}/secrets/containers.yaml";
+        owner = serviceName;
       };
 
       networking.firewall = {
@@ -138,31 +147,33 @@ in
           ${serviceName} =
             let
               dataDir = "${config.xdg.dataHome}/${serviceName}";
+              uid = osConfig.users.users.${serviceName}.uid;
+              gid = osConfig.users.groups.${serviceName}.gid;
             in
             {
               image = "${image}:${tag}@${digest}";
               network = [ "${serviceName}.network" ];
-              # user = "${toString osConfig.users.users.${serviceName}.uid}:${
-              #   toString osConfig.users.groups.${serviceName}.gid
-              # }";
+              user = "${toString uid}:${toString gid}";
               userNS = "keep-id";
               ports = [
-                "127.0.0.1:${ports.web}:8000"
+                "127.0.0.1:${toString ports.web}:8000"
               ];
               volumes = [
-                "${dataDir}/data:/usr/srv/paperless/data" # service configuration
-                "${dataDir}/media:/usr/srv/paperless/media"
-                "${directories.export}:/usr/srv/paperless/export"
-                "${directories.consume}:/usr/srv/paperless/consume"
+                "${dataDir}/data:/usr/src/paperless/data" # service configuration
+                "${dataDir}/media:/usr/src/paperless/media"
+                "${directories.export}:/usr/src/paperless/export"
+                "${directories.consume}:/usr/src/paperless/consume"
               ];
               environment = {
                 PAPERLESS_REDIS = "redis://broker:6379";
                 PAPERLESS_DBENGINE = "sqlite";
                 PAPERLESS_URL = "https://${subdomain}";
-                PAPERLESS_TIME_ZONE = "Canada/Eastern";
+                PAPERLESS_TIME_ZONE = "America/Toronto";
                 PAPERLESS_FILENAME_FORMAT = "{{ created_year }}/{{ correspondent }}/{{ doc_pk }} {{ title }}";
               };
-              environmentFile = [ ];
+              environmentFile = [
+                "${osConfig.sops.secrets."paperless/env".path}"
+              ];
               autoStart = true;
               extraConfig = {
                 Unit = {

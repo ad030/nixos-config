@@ -20,7 +20,7 @@
         recommendedTlsSettings = true;
 
         # max amount of data allowed to be sent
-        clientMaxBodySize = "100M";
+        # clientMaxBodySize = "100M";
       };
 
       networking.firewall = {

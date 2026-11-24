@@ -66,6 +66,7 @@ in
             "/" = {
               proxyPass = backend;
               recommendedProxySettings = true;
+              # proxyWebsockets = true;
               # extraConfig = auth.appendProtect "";
             };
             # "/tinyauth" = auth.locationConfig;
@@ -75,6 +76,11 @@ in
           useACMEHost = domain;
         };
       };
+
+      # sops.secrets."" = {
+      #   sopsFile = "${self}/secrets/containers.yaml";
+      #   owner = serviceName;
+      # };
 
       systemd.tmpfiles.settings."${serviceName}-config" = { };
 

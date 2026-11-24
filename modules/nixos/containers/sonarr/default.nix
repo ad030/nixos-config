@@ -109,7 +109,7 @@ in
             environment = {
               PUID = "0";
               PGID = "0";
-              TZ = "Canada/Eastern";
+              TZ = "America/Toronto";
             };
             volumes = [
               "${config.xdg.dataHome}/${serviceName}:/config"
