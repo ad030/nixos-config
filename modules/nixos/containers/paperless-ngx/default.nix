@@ -177,8 +177,8 @@ in
               autoStart = true;
               extraConfig = {
                 Unit = {
-                  Requires = [ "broker.service" ];
-                  After = [ "broker.service" ];
+                  Requires = [ "podman-broker.service" ];
+                  After = [ "podman-broker.service" ];
                 };
               };
             };
