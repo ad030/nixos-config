@@ -75,10 +75,10 @@ in
 
       systemd.tmpfiles.settings."${serviceName}-config" = { };
 
-      # open ports to lan and wireguard interfaces
       networking.firewall = {
         allowedTCPPorts = [ ];
         allowedUDPPorts = [ ];
+        # open ports to lan and wireguard interfaces
         interfaces = lib.genAttrs (interfaces.lan ++ interfaces.wg) (_: {
           allowedTCPPorts = [ ];
           allowedUDPPorts = [ ];
@@ -100,24 +100,30 @@ in
       home.stateVersion = "26.05";
 
       # generate xdg directories
-      xdg.dataFile."${serviceName}/.empty" = {
-        text = "";
-        force = true;
+      xdg.dataFile = {
+        "${serviceName}/.empty" = {
+          text = "";
+          force = true;
+        };
       };
 
       services.podman = {
         enable = true;
         containers = {
-          ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
-            ports = [ ];
-            volumes = [
-              "${config.xdg.dataHome}/${serviceName}:" # service configuration
-            ];
-            environment = { };
-            environmentFile = [ ];
-            autoStart = true;
-          };
+          ${serviceName} =
+            let
+              dataDir = "${config.xdg.dataHome}/${serviceName}";
+            in
+            {
+              image = "${image}:${tag}@${digest}";
+              ports = [ ];
+              volumes = [
+                "${dataDir}:" # service configuration
+              ];
+              environment = { };
+              environmentFile = [ ];
+              autoStart = true;
+            };
         };
       };
     };
