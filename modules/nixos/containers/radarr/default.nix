@@ -106,11 +106,6 @@ in
         containers = {
           ${serviceName} = {
             image = "${image}:${tag}@${digest}";
-            environment = {
-              PUID = "0";
-              PGID = "0";
-              TZ = "America/New_York";
-            };
             volumes = [
               "${config.xdg.dataHome}/${serviceName}:/config"
 
@@ -119,6 +114,11 @@ in
             ports = [
               "127.0.0.1:${toString ports.web}:7878/tcp"
             ];
+            environment = {
+              PUID = "0";
+              PGID = "0";
+              TZ = "Canada/Eastern";
+            };
             environmentFile = [
               "${osConfig.sops.secrets."radarr/env".path}"
             ];

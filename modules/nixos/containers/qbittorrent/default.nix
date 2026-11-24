@@ -154,7 +154,7 @@ in
               # LEGAL_NOTICE = "confirm";
               TORRENTING_PORT = "6881";
               WEBUI_PORT = "8080";
-              TZ = "America/New_York";
+              TZ = "Canada/Eastern";
             };
             autoStart = true;
           };

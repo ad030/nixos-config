@@ -20,7 +20,10 @@ let
     web = -1;
   };
 
-  directories = { };
+  # absolute paths to directories on host device as strings
+  directories = {
+    dir = "/tmp/dir";
+  };
 in
 {
   flake.modules.nixos."containers-${serviceName}" =

@@ -141,7 +141,7 @@ in
               "${osConfig.sops.templates."freshrss.env".path}"
             ];
             environment = {
-              TZ = "America/New_York";
+              TZ = "Canada/Eastern";
               CRON_MIN = "1,31";
               # nix complains about multiline string here
               FRESHRSS_INSTALL = lib.concatStringsSep " " [

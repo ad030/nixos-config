@@ -13,14 +13,17 @@ let
   digest = "sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9"; # sha256 hash
 
   domain = "home.4384381.xyz"; # base domain
-  subdomain = "paperless-ngx.${domain}";
+  subdomain = "paperless.${domain}";
   backend = "http://127.0.0.1:${toString ports.web}";
 
   ports = {
     web = 8010;
   };
 
-  directories = { };
+  directories = {
+    export = "/srv/exports/${serviceName}";
+    consume = "/srv/consume/${serviceName}";
+  };
 in
 {
   flake.modules.nixos."containers-${serviceName}" =
@@ -73,7 +76,18 @@ in
         };
       };
 
-      systemd.tmpfiles.settings."${serviceName}-config" = { };
+      systemd.tmpfiles.settings."${serviceName}-config" = {
+        ${directories.consume}.d = {
+          user = serviceName;
+          group = serviceName;
+          mode = 0766;
+        };
+        ${directories.export}.d = {
+          user = serviceName;
+          group = serviceName;
+          mode = 0750;
+        };
+      };
 
       networking.firewall = {
         allowedTCPPorts = [ ];
@@ -113,18 +127,13 @@ in
           text = "";
           force = true;
         };
-        "${serviceName}/export/.empty" = {
-          text = "";
-          force = true;
-        };
-        "${serviceName}/consume/.empty" = {
-          text = "";
-          force = true;
-        };
       };
 
       services.podman = {
         enable = true;
+
+        networks.${serviceName} = { };
+
         containers = {
           ${serviceName} =
             let
@@ -133,25 +142,36 @@ in
             {
               image = "${image}:${tag}@${digest}";
               network = [ "${serviceName}.network" ];
-              user = "${toString osConfig.users.users.${serviceName}.uid}:${
-                toString osConfig.users.groups.${serviceName}.gid
-              }";
+              # user = "${toString osConfig.users.users.${serviceName}.uid}:${
+              #   toString osConfig.users.groups.${serviceName}.gid
+              # }";
+              userNS = "keep-id";
               ports = [
                 "127.0.0.1:${ports.web}:8000"
               ];
               volumes = [
-                "${dataDir}/data:" # service configuration
-                "${dataDir}/media:"
-                "${dataDir}/export:"
-                "${dataDir}/consume:"
+                "${dataDir}/data:/usr/srv/paperless/data" # service configuration
+                "${dataDir}/media:/usr/srv/paperless/media"
+                "${directories.export}:/usr/srv/paperless/export"
+                "${directories.consume}:/usr/srv/paperless/consume"
               ];
               environment = {
                 PAPERLESS_REDIS = "redis://broker:6379";
                 PAPERLESS_DBENGINE = "sqlite";
+                PAPERLESS_URL = "https://${subdomain}";
+                PAPERLESS_TIME_ZONE = "Canada/Eastern";
+                PAPERLESS_FILENAME_FORMAT = "{{ created_year }}/{{ correspondent }}/{{ doc_pk }} {{ title }}";
               };
               environmentFile = [ ];
               autoStart = true;
+              extraConfig = {
+                Unit = {
+                  Requires = [ "broker.service" ];
+                  After = [ "broker.service" ];
+                };
+              };
             };
+
           "broker" = {
             image = "docker.io/valkey/valkey:9.2.0-alpine@sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882";
             network = [ "${serviceName}.network" ];

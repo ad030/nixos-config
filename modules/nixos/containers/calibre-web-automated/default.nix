@@ -123,7 +123,7 @@ in
             environment = {
               PUID = "0";
               PGID = "0";
-              TZ = "America/New_York";
+              TZ = "Canada/Eastern";
               CWA_PORT_OVERRIDE = "8083";
             };
             autoStart = true;
