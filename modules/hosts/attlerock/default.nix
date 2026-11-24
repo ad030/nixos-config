@@ -51,6 +51,8 @@ in
       containers-ddns-updater
 
       containers-llama-cpp
+
+      containers-paperless
     ])
     # generate shared stub users on this system for each regular user
     # >> NECESSARY FOR NFS PERMISSIONS TO WORK! <<
