@@ -11,7 +11,9 @@
     };
 
     programs.vesktop = {
-      enable = true;
+      # vesktop provides a warning specifically for nixos
+      # nixpkgs version is outdated and broken, do not use
+      enable = false;
 
       settings = {
         arRPC = true;
