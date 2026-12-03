@@ -1,10 +1,17 @@
 {
+  inputs,
+  ...
+}:
+{
   flake.modules.nixos.steam =
     {
       config,
       pkgs,
       ...
     }:
+    let
+      pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+    in
     {
       environment.systemPackages = [
         pkgs.protonup-qt
@@ -26,7 +33,8 @@
         protontricks.enable = true;
 
         extraCompatPackages = [
-          # pkgs.proton-ge-bin
+          pkgs.proton-ge-bin
+          pkgs-unstable.proton-cachyos-bin
         ];
       };
     };
