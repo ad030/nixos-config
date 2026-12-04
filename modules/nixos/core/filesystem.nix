@@ -11,10 +11,9 @@
 
     # enable filesystems
     boot.supportedFilesystems = [
-      "zfs"
       "nfs"
     ];
-    boot.zfs.forceImportRoot = false;
+    # boot.zfs.forceImportRoot = false;
 
     boot.initrd.kernelModules = [
       "nfs"

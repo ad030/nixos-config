@@ -12,6 +12,8 @@
       imports = with config.flake.modules.nixos; [
         core
 
+        zfs
+
         domain-certs
         networking-server
         nfs-server
