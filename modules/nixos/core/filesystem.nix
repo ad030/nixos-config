@@ -13,7 +13,6 @@
     boot.supportedFilesystems = [
       "nfs"
     ];
-    # boot.zfs.forceImportRoot = false;
 
     boot.initrd.kernelModules = [
       "nfs"
