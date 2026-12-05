@@ -89,12 +89,14 @@ in
         };
       };
 
-      networking.firewall.interfaces = lib.genAttrs (interfaces.lan ++ interfaces.wg) (_: {
-        allowedTCPPorts = [
-          ports.web
-        ];
-        allowedUDPPorts = [ ];
-      });
+      networking.firewall = {
+        interfaces = lib.genAttrs (interfaces.lan ++ interfaces.wg) (_: {
+          allowedTCPPorts = [
+            ports.web
+          ];
+          allowedUDPPorts = [ ];
+        });
+      };
     };
 
   flake.modules.homeManager."containers-${serviceName}" =
@@ -132,6 +134,8 @@ in
             environment = {
               ND_BASEURL = "http://${subdomain}";
               ND_PORT = "4533";
+              ND_DATAFOLDER = "/data";
+              ND_MUSICFOLDER = "/music";
             };
             autoStart = true;
           };
