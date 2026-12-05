@@ -2,8 +2,11 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Use nixos.org tarballs as url for nixpkgs
+    # https://channels.nixos.org/
+    # https://discourse.nixos.org/t/psa-use-nixos-org-tarballs-for-your-flake-inputs/79950
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -13,7 +16,7 @@
     import-tree.url = "github:vic/import-tree";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -54,7 +57,7 @@
     # anime games launcher
     aagl = {
       # url = "github:ezKEa/aagl-gtk-on-nix";
-      url = "github:ezKEa/aagl-gtk-on-nix/release-26.05";
+      url = "github:ezKEa/aagl-gtk-on-nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
