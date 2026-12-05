@@ -59,7 +59,6 @@
       strawberry # music player
       feishin # music player (navidrome)
 
-      obsidian # notetaking
       zettlr # notetaking
       freetube # youtube frontend
 
