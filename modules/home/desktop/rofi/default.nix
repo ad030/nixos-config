@@ -15,29 +15,24 @@
       };
     in
     {
-
       programs.rofi = {
         enable = true;
 
         theme = themes.catppuccin-frappe;
-        terminal = "foot";
-        font = "MesloLGM Nerd Font Mono 16";
-        # font = "Noto Nerd Font 16";
 
-        modes = [
-          "window"
-          "drun"
-          "run"
-        ];
-
-        cycle = true;
-
-        location = "center";
-
-        extraConfig = {
+        settings = {
           icon-theme = "Papirus";
           show-icons = true;
           drun-display-format = "{icon} {name}";
+          location = 0;
+
+          terminal = "foot";
+          font = "MesloLGM Nerd Font Mono 16";
+          # font = "Noto Nerd Font 16";
+
+          modes = "window,drun,run";
+          cycle = true;
+
         };
 
       };
