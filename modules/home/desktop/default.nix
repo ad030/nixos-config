@@ -21,6 +21,7 @@
       obs-studio
       yt-dlp
       picard
+      obsidian
     ];
 
     home.packages = with pkgs; [
