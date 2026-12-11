@@ -8,9 +8,11 @@ let
   uid = 2001;
 
   # https://hub.docker.com/r/slskd/slskd
-  image = "docker.io/slskd/slskd";
-  tag = "0.26.2";
-  digest = "sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843";
+  image = {
+    name = "docker.io/slskd/slskd";
+    tag = "0.26.2";
+    digest = "sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "slskd.${domain}";
@@ -116,8 +118,8 @@ in
       ...
     }:
     let
-      configurationYaml = import ./_slskd-yml.nix { inherit pkgs domain; };
-      # configurationYaml = ./slskd.yml;
+      # configurationYaml = import ./_slskd-yml.nix { inherit pkgs domain; };
+      configurationYaml = ./slskd.yml;
     in
     {
       home.username = serviceName;
@@ -134,7 +136,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             volumes = [
               "${config.xdg.dataHome}/${serviceName}:/app"
               "${configurationYaml}:/app/slskd.yml:ro"
