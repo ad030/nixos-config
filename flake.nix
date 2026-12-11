@@ -20,9 +20,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # declarative flatpak installation
-    d-flatpak = {
-      url = "github:in-a-dil-emma/declarative-flatpak/latest";
+    # declarative flatpak tools
+    # d-flatpak = {
+    #   url = "github:in-a-dil-emma/declarative-flatpak/latest";
+    # };
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak/latest";
     };
 
     # wayland scrolling window manager

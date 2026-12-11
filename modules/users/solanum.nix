@@ -88,10 +88,12 @@ in
       gtk = {
         enable = true;
         gtk2.enable = false; # fixes ~/.config/gtk-2.0/gtkrc file clobbering issue
+        gtk3.enable = true;
+        gtk4.enable = true;
 
         colorScheme = "light";
         theme = {
-          name = "catppuccin";
+          name = "frappe";
           package = pkgs.catppuccin-gtk;
           # name = "Gruvbox";
           # package = pkgs.gruvbox-dark-gtk;
