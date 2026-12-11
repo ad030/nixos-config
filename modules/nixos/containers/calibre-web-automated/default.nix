@@ -9,9 +9,11 @@ let
   uid = 2003;
 
   # https://hub.docker.com/r/crocodilestick/calibre-web-automated
-  image = "docker.io/crocodilestick/calibre-web-automated";
-  tag = "v4.0.8";
-  digest = "sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679";
+  image = {
+    name = "docker.io/crocodilestick/calibre-web-automated";
+    tag = "v4.0.8";
+    digest = "sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "calibre.${domain}";
@@ -113,7 +115,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             volumes = [
               "${config.xdg.dataHome}/${serviceName}:/config"
 

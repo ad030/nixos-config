@@ -8,9 +8,11 @@ let
   uid = 2010;
 
   # https://hub.docker.com/r/linuxserver/sonarr
-  image = "lscr.io/linuxserver/sonarr";
-  tag = "4.0.20";
-  digest = "sha256:f247545d23ba8b233d6604575347e48a623fe6ad75dda02348bf81917f3b5c06";
+  image = {
+    name = "lscr.io/linuxserver/sonarr";
+    tag = "4.0.20";
+    digest = "sha256:f247545d23ba8b233d6604575347e48a623fe6ad75dda02348bf81917f3b5c06";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "sonarr.${domain}";
@@ -105,7 +107,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             environment = {
               PUID = "0";
               PGID = "0";

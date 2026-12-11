@@ -8,9 +8,11 @@ let
   uid = 2050;
 
   # https://github.com/tinyauthapp/tinyauth/pkgs/container/tinyauth
-  image = "ghcr.io/tinyauthapp/tinyauth";
-  tag = "v5.2.0";
-  digest = "sha256:220aa235c76393a73fece831d7ba967b8698d3907fd8e3c4c952f699c7b142a5";
+  image = {
+    name = "ghcr.io/tinyauthapp/tinyauth";
+    tag = "v5.2.0";
+    digest = "sha256:220aa235c76393a73fece831d7ba967b8698d3907fd8e3c4c952f699c7b142a5";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "tinyauth.${domain}";
@@ -101,7 +103,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             ports = [
               "127.0.0.1:${toString ports.web}:3000"
             ];

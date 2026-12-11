@@ -8,9 +8,11 @@ let
   uid = 2009;
 
   # https://hub.docker.com/r/linuxserver/radarr
-  image = "lscr.io/linuxserver/radarr";
-  tag = "6.4.4";
-  digest = "sha256:adb6c09d6b729ea5e642c99cea35af72702ef476bf4763f153299ac5db9f0b4f";
+  image = {
+    name = "lscr.io/linuxserver/radarr";
+    tag = "6.4.4";
+    digest = "sha256:adb6c09d6b729ea5e642c99cea35af72702ef476bf4763f153299ac5db9f0b4f";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "radarr.${domain}";
@@ -105,7 +107,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             volumes = [
               "${config.xdg.dataHome}/${serviceName}:/config"
 

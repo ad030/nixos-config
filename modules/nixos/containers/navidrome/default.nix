@@ -8,9 +8,11 @@ let
   uid = 2006;
 
   # https://hub.docker.com/r/deluan/navidrome
-  image = "docker.io/deluan/navidrome";
-  tag = "0.64.2";
-  digest = "sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52";
+  image = {
+    name = "docker.io/deluan/navidrome";
+    tag = "0.64.2";
+    digest = "sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "navidrome.${domain}";
@@ -122,7 +124,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             ports = [
               "${toString ports.web}:4533/tcp"
             ];

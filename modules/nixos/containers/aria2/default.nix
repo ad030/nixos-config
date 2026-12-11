@@ -9,9 +9,11 @@ let
   uid = 2020;
 
   # https://hub.docker.com/r/wahyd4/aria2-ui
-  image = "docker.io/wahyd4/aria2-ui";
-  tag = "6.5.0";
-  digest = "sha256:277bddfe600d6bab8295c7d79c33151574533e95241659600f2566e3cde93762";
+  image = {
+    name = "docker.io/wahyd4/aria2-ui";
+    tag = "6.5.0";
+    digest = "sha256:277bddfe600d6bab8295c7d79c33151574533e95241659600f2566e3cde93762";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "aria2.${domain}";
@@ -120,7 +122,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             # user = "0:0";
             # userNS = "keep-id";
             ports = [

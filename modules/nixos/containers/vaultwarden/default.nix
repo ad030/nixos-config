@@ -8,9 +8,11 @@ let
   uid = 2008;
 
   # https://hub.docker.com/r/vaultwarden/server
-  image = "docker.io/vaultwarden/server";
-  tag = "1.37.5";
-  digest = "sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f";
+  image = {
+    name = "docker.io/vaultwarden/server";
+    tag = "1.37.5";
+    digest = "sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "vaultwarden.${domain}";
@@ -96,7 +98,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             ports = [
               "127.0.0.1:${toString ports.web}:80/tcp"
             ];

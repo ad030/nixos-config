@@ -8,9 +8,11 @@ let
   uid = 2007;
 
   # https://hub.docker.com/r/linuxserver/qbittorrent
-  image = "lscr.io/linuxserver/qbittorrent";
-  tag = "5.3.0";
-  digest = "sha256:75ecbb1c89ab7b0a21c4bde40b4820e4f1649d2d56d83b91913422155e8d2a5f";
+  image = {
+    name = "lscr.io/linuxserver/qbittorrent";
+    tag = "5.3.0";
+    digest = "sha256:75ecbb1c89ab7b0a21c4bde40b4820e4f1649d2d56d83b91913422155e8d2a5f";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "qbittorrent.${domain}";
@@ -132,7 +134,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             userNS = "keep-id";
             volumes = [
               "${config.xdg.dataHome}/${serviceName}:/config"

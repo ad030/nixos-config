@@ -8,9 +8,11 @@ let
   uid = 2002;
 
   # https://hub.docker.com/r/jellyfin/jellyfin
-  image = "docker.io/jellyfin/jellyfin";
-  tag = "12.4";
-  digest = "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771";
+  image = {
+    name = "docker.io/jellyfin/jellyfin";
+    tag = "12.4";
+    digest = "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "jellyfin.${domain}";
@@ -112,7 +114,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             ports = [
               "${toString ports.web}:8096/tcp"
             ];

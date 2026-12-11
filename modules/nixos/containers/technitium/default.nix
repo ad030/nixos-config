@@ -8,9 +8,11 @@ let
   uid = 2030;
 
   # https://hub.docker.com/r/technitium/dns-server
-  image = "docker.io/technitium/dns-server";
-  tag = "15.6.2";
-  digest = "sha256:eb48ac5c135f4ab936b536f74f853d53e15ab39ef37fdbc9598a089b90d9f245";
+  image = {
+    name = "docker.io/technitium/dns-server";
+    tag = "15.6.2";
+    digest = "sha256:eb48ac5c135f4ab936b536f74f853d53e15ab39ef37fdbc9598a089b90d9f245";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "technitium.${domain}";
@@ -136,7 +138,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             ports = [
               "${toString ports.dns}:53/tcp"
               "${toString ports.dns}:53/udp"

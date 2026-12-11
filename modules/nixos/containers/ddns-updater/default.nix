@@ -8,9 +8,11 @@ let
   uid = 2055;
 
   # https://hub.docker.com/r/qmcgaw/ddns-updater
-  image = "docker.io/qmcgaw/ddns-updater"; # e.g. docker.io/slskd/slskd
-  tag = "v2.10.0"; # e.g. 0.26.1
-  digest = "sha256:3e2aa558946b5a293def4d73008fa4651c072b2c12932cecd02126fb23979831"; # sha256 hash
+  image = {
+    name = "docker.io/qmcgaw/ddns-updater"; # e.g. docker.io/slskd/slskd
+    tag = "v2.10.0"; # e.g. 0.26.1
+    digest = "sha256:3e2aa558946b5a293def4d73008fa4651c072b2c12932cecd02126fb23979831"; # sha256 hash
+  };
 
   domain = "home.4384381.xyz"; # base domain
   subdomain = "ddns.${domain}";
@@ -122,7 +124,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             ports = [
               "127.0.0.1:${toString ports.web}:8000"
             ];

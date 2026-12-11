@@ -8,9 +8,11 @@ let
   uid = 2070;
 
   # https://github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx/versions?filters%5Bversion_type%5D=tagged
-  image = "ghcr.io/paperless-ngx/paperless-ngx"; # e.g. docker.io/slskd/slskd
-  tag = "3.5.1"; # e.g. 0.26.1
-  digest = "sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9"; # sha256 hash
+  image = {
+    name = "ghcr.io/paperless-ngx/paperless-ngx"; # e.g. docker.io/slskd/slskd
+    tag = "3.5.1"; # e.g. 0.26.1
+    digest = "sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9"; # sha256 hash
+  };
 
   domain = "home.4384381.xyz"; # base domain
   subdomain = "paperless.${domain}";
@@ -151,7 +153,7 @@ in
               gid = osConfig.users.groups.${serviceName}.gid;
             in
             {
-              image = "${image}:${tag}@${digest}";
+              image = "${image.name}:${image.tag}@${image.digest}";
               network = [ "${serviceName}.network" ];
               user = "${toString uid}:${toString gid}";
               userNS = "keep-id";
@@ -183,14 +185,22 @@ in
               };
             };
 
-          "broker" = {
-            image = "docker.io/valkey/valkey:9.2.0-alpine@sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882";
-            network = [ "${serviceName}.network" ];
-            volumes = [
-              "redisdata:/data"
-            ];
-            autoStart = true;
-          };
+          "broker" =
+            let
+              image = {
+                name = "docker.io/valkey/valkey";
+                tag = "9.2.0-alpine";
+                digest = "sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882";
+              };
+            in
+            {
+              image = "${image.name}:${image.tag}@${image.digest}";
+              network = [ "${serviceName}.network" ];
+              volumes = [
+                "redisdata:/data"
+              ];
+              autoStart = true;
+            };
         };
       };
     };

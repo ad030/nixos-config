@@ -8,9 +8,11 @@ let
   uid = 2004;
 
   # https://hub.docker.com/r/binwiederhier/ntfy
-  image = "docker.io/binwiederhier/ntfy";
-  tag = "v2.38.0";
-  digest = "sha256:771309aecfce18d8fe2bfb8069994ddd6be6ca6ccdd7badace3d791a0045ff0d";
+  image = {
+    name = "docker.io/binwiederhier/ntfy";
+    tag = "v2.38.0";
+    digest = "sha256:771309aecfce18d8fe2bfb8069994ddd6be6ca6ccdd7badace3d791a0045ff0d";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "ntfy.${domain}";
@@ -96,7 +98,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             user = "${toString osConfig.users.users.${serviceName}.uid}:${
               toString osConfig.users.groups.${serviceName}.gid
             }";

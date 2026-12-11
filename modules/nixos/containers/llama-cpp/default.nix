@@ -8,9 +8,11 @@ let
   uid = 2060;
 
   # https://github.com/ggml-org/llama.cpp/pkgs/container/llama.cpp
-  image = "ghcr.io/ggml-org/llama.cpp"; # e.g. docker.io/slskd/slskd
-  tag = "server"; # e.g. 0.26.1
-  digest = "sha256:7751a6c0dc3d019c231d42678abbb0fac1a13a24c17c956109ed27533139f280"; # sha256 hash
+  image = {
+    name = "ghcr.io/ggml-org/llama.cpp"; # e.g. docker.io/slskd/slskd
+    tag = "server"; # e.g. 0.26.1
+    digest = "sha256:7751a6c0dc3d019c231d42678abbb0fac1a13a24c17c956109ed27533139f280"; # sha256 hash
+  };
 
   domain = "home.4384381.xyz"; # base domain
   subdomain = "llama.${domain}";
@@ -107,7 +109,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             ports = [
               "127.0.0.1:${toString ports.web}:8080"
             ];

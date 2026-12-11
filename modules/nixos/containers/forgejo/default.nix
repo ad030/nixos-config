@@ -9,9 +9,11 @@ let
   uid = 2019;
 
   # https://codeberg.org/forgejo/-/packages/container/forgejo
-  image = "codeberg.org/forgejo/forgejo";
-  tag = "17.0.1-rootless";
-  digest = "sha256:5ef02fbcf22beef56b8c844952ffad58cfe177b6f98e46e6abb5df90b88dc8d3";
+  image = {
+    name = "codeberg.org/forgejo/forgejo";
+    tag = "17.0.1-rootless";
+    digest = "sha256:5ef02fbcf22beef56b8c844952ffad58cfe177b6f98e46e6abb5df90b88dc8d3";
+  };
 
   domain = "home.4384381.xyz";
   subdomain = "forgejo.${domain}";
@@ -107,7 +109,7 @@ in
         enable = true;
         containers = {
           ${serviceName} = {
-            image = "${image}:${tag}@${digest}";
+            image = "${image.name}:${image.tag}@${image.digest}";
             user = "1000:1000";
             userNS = "keep-id:uid=1000,gid=1000";
             volumes = [
