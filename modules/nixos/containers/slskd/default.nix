@@ -118,7 +118,6 @@ in
       ...
     }:
     let
-      # configurationYaml = import ./_slskd-yml.nix { inherit pkgs domain; };
       configurationYaml = ./slskd.yml;
     in
     {
