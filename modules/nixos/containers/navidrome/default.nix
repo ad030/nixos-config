@@ -140,6 +140,19 @@ in
               ND_MUSICFOLDER = "/music";
             };
             autoStart = true;
+
+            extraConfig = {
+              Unit = {
+                # don't start container before drive is mounted
+                After = [ "srv-media-tank.mount" ];
+                # stop container on unmount
+                BindsTo = [ "srv-media-tank.mount" ];
+                # skip container start if not mounted
+                ConditionPathIsMountPoint = "/srv/media/tank";
+              };
+              # start container when mount shows up
+              Install.WantedBy = [ "srv-media-tank.mount" ];
+            };
           };
         };
       };
