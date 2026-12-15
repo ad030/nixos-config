@@ -17,6 +17,7 @@
     ./disko.nix
     ./mounts.nix
     ./nfs.nix
+    ./idle.nix
   ];
 
   # Set your time zone.
