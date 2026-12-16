@@ -1,0 +1,14 @@
+{
+  "extends": ["config:recommended"],
+  "minimumReleaseAge": "3 days",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/\\.nix$/"],
+      "matchStrings": [
+        "image\\s*=\\s*\"(?<depName>[^\"]+)\";\\s*tag\\s*=\\s*\"(?<currentValue>[^\"]+)\";\\s*digest\\s*=\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\";"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ]
+}
