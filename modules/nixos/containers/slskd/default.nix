@@ -25,6 +25,7 @@ let
 
   directories = {
     music = "/srv/media/tank/Music/Music";
+    books = "/srv/media/tank/Books/calibre-library";
     incompleteDownloads = "/srv/downloads/slskd";
     completeDownloads = "/srv/media/tank/Downloads/slskd";
   };
@@ -141,6 +142,7 @@ in
               "${configurationYaml}:/app/slskd.yml:ro"
 
               "${directories.music}:/media/music:ro"
+              "${directories.books}:/media/books:ro"
               "${directories.incompleteDownloads}:/downloads/incomplete"
               "${directories.completeDownloads}:/downloads/complete"
             ];
@@ -155,7 +157,7 @@ in
               SLSKD_CONFIG = "/app/slskd.yml";
               SLSKD_DOWNLOADS_DIR = "/downloads/complete";
               SLSKD_INCOMPLETE_DIR = "/downloads/incomplete";
-              SLSKD_SHARED_DIR = "/media/music";
+              SLSKD_SHARED_DIR = "/media/music;/media/books";
             };
             extraPodmanArgs = [ "--group-add=keep-groups" ];
             autoStart = true;
