@@ -8,9 +8,11 @@ let
   uid = -1;
 
   # ADD LINK TO IMAGES PAGE HERE #
-  image = ""; # e.g. docker.io/slskd/slskd
-  tag = ""; # e.g. 0.26.1
-  digest = ""; # sha256 hash
+  image = {
+    name = ""; # e.g. docker.io/slskd/slskd
+    tag = ""; # e.g. 0.26.1
+    digest = ""; # sha256 hash
+  };
 
   domain = ""; # base domain
   subdomain = ".${domain}";
@@ -124,7 +126,7 @@ in
               dataDir = "${config.xdg.dataHome}/${serviceName}";
             in
             {
-              image = "${image}:${tag}@${digest}";
+              image = "${image.name}:${image.tag}@${image.digest}";
               ports = [ ];
               volumes = [
                 "${dataDir}:" # service configuration
