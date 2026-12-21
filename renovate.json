@@ -6,7 +6,7 @@
       "customType": "regex",
       "managerFilePatterns": ["/\\.nix$/"],
       "matchStrings": [
-        "image\\s*=\\s*\"(?<depName>[^\"]+)\";\\s*tag\\s*=\\s*\"(?<currentValue>[^\"]+)\";\\s*digest\\s*=\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\";"
+        "name\\s*=\\s*\"(?<depName>[^\"]+)\";(?:[ \\t]*#[^\\n]*)?\\s*tag\\s*=\\s*\"(?<currentValue>[^\"]+)\";(?:[ \\t]*#[^\\n]*)?\\s*digest\\s*=\\s*\"(?<currentDigest>sha256:[a-f0-9]+)\";"
       ],
       "datasourceTemplate": "docker"
     }
