@@ -10,8 +10,8 @@ let
   # https://hub.docker.com/r/binwiederhier/ntfy
   image = {
     name = "docker.io/binwiederhier/ntfy";
-    tag = "v2.38.0";
-    digest = "sha256:771309aecfce18d8fe2bfb8069994ddd6be6ca6ccdd7badace3d791a0045ff0d";
+    tag = "v2.38.4";
+    digest = "sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559";
   };
 
   domain = "home.4384381.xyz";
