@@ -26,4 +26,4 @@ integrations:
             value: "slskd: New message"
           - name: Priority
             value: default
-        ignore_certificate_errors: true;
+        ignore_certificate_errors: true
