@@ -26,6 +26,7 @@
     hosts = {
       "127.0.0.1" = [
         "forgejo.home.4384381.xyz"
+        "ntfy.home.4384381.xyz"
       ];
     };
   };

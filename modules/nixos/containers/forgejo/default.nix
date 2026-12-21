@@ -67,9 +67,9 @@ in
             "/" = {
               proxyPass = backend;
               recommendedProxySettings = true;
-              extraConfig = auth.appendProtect "";
+              # extraConfig = auth.appendProtect "";
             };
-            "/tinyauth" = auth.locationConfig;
+            # "/tinyauth" = auth.locationConfig;
           };
 
           forceSSL = true;

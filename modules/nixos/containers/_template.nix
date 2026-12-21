@@ -14,9 +14,11 @@ let
     digest = ""; # sha256 hash
   };
 
-  domain = ""; # base domain
-  subdomain = ".${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = ""; # base domain
+    subdomain = ".${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = -1;
@@ -63,10 +65,10 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               # proxyWebsockets = true;
               # extraConfig = auth.appendProtect "";
@@ -75,7 +77,7 @@ in
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
@@ -132,7 +134,9 @@ in
                 "${dataDir}:" # service configuration
               ];
               environment = { };
-              environmentFile = [ ];
+              environmentFile = [
+                # "${osConfig.sops.secrets."".path}"
+              ];
               autoStart = true;
             };
         };

@@ -159,7 +159,10 @@ in
               SLSKD_INCOMPLETE_DIR = "/downloads/incomplete";
               SLSKD_SHARED_DIR = "/media/music;/media/books";
             };
-            extraPodmanArgs = [ "--group-add=keep-groups" ];
+            extraPodmanArgs = [
+              "--group-add=keep-groups"
+              "--add-host=ntfy.home.4384381.xyz:host-gateway"
+            ];
             autoStart = true;
 
             extraConfig = {

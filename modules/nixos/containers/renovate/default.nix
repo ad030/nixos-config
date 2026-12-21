@@ -149,6 +149,9 @@ in
                 Restart = lib.mkForce "no";
                 TimeoutStartSec = "1h";
               };
+              extraPodmanArgs = [
+                "--add-host=forgejo.home.4384381.xyz:host-gateway"
+              ];
             };
         };
       };
