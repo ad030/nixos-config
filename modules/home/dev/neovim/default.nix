@@ -28,6 +28,7 @@
           tree-sitter
           fd
           ripgrep
+          gcc
 
           ## FORMATTERS AND LSPS
           lua-language-server

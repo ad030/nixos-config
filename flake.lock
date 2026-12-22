@@ -301,11 +301,11 @@
     "nvim-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1794233043,
-        "narHash": "sha256-baTUmZFyyH4WAMEOnq3G3YyFG2Os09fPT2/w9CiuwbE=",
+        "lastModified": 1797949910,
+        "narHash": "sha256-ZIa85mYsdj5r5N4fc4wiO9wSMArzzHL0nRikLTDryxM=",
         "owner": "ad030",
         "repo": "nvim-config",
-        "rev": "04a5de0849aae7997e2f964b51e51b2ff65543a1",
+        "rev": "f83c225e81fa4f32d4cbd4db81ea778f94f08fee",
         "type": "github"
       },
       "original": {
