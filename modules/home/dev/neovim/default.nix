@@ -46,10 +46,6 @@
           typescript-language-server
           jdt-language-server
         ];
-
-        plugins = with pkgs.vimPlugins; [
-          nvim-treesitter.withAllGrammars
-        ];
       };
     };
 }
