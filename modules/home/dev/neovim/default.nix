@@ -31,21 +31,37 @@
           gcc
 
           ## FORMATTERS AND LSPS
+          # Nix
+          nil
+          nixfmt
+
+          # C
+          clang-tools
+
+          # Lua
           lua-language-server
           luajitPackages.lua-lsp
-          clang-tools
-          nixfmt
           stylua
+
+          # Python
+          pyright
           black
           isort
-          sleek
+
+          # JavaScript/TypeScript
           deno
+          typescript-language-server
+          prettierd
+
+          # Java
+          jdt-language-server
+
+          # SQL
+          sleek
+
+          # LaTeX
           texlivePackages.latexindent
           texlab
-          prettierd
-          pyright
-          typescript-language-server
-          jdt-language-server
         ];
       };
     };
