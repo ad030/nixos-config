@@ -13,7 +13,7 @@
         prefer-no-csd = true;
 
         layout = {
-          gaps = 2;
+          gaps = 1;
 
           border = {
             enable = true;
