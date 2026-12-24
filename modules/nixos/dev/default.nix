@@ -16,6 +16,7 @@
 
       environment.systemPackages = with pkgs; [
         man-pages
+        man-pages-posix
 
         # nix programming; language server, formatter
         nil
