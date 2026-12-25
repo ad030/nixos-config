@@ -10,8 +10,8 @@ let
   # ADD LINK TO IMAGES PAGE HERE #
   image = {
     name = "docker.io/renovate/renovate"; # e.g. docker.io/slskd/slskd
-    tag = "45.45.3-full"; # e.g. 0.26.1
-    digest = "sha256:44b74afb9caeb61683702f021b1130d655fee47216541bfd5d68731659b30563"; # sha256 hash
+    tag = "45.46.0-full"; # e.g. 0.26.1
+    digest = "sha256:d776a96f9d97b07968ca8292355a0249509fff2f190615f3f6e26a59fb8e046a"; # sha256 hash
   };
 
   webui = {
