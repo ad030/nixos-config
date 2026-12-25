@@ -339,11 +339,11 @@
     "quickshell-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1798152323,
-        "narHash": "sha256-4Qm7/iFggvPsEQeB45yhI/Dq6d/8MlyQorbYliBCLgA=",
+        "lastModified": 1798177261,
+        "narHash": "sha256-MlzniK/yeUZ0DcYUH3p8LBqizNzsJgrq9qe1umfOTt8=",
         "owner": "ad030",
         "repo": "quickshell-config",
-        "rev": "15aeb65fa3ba082531b8351ebddabe64510eb3e2",
+        "rev": "fbea446b6714c5026e779c12fb713ce6e7512d64",
         "type": "github"
       },
       "original": {
