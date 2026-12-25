@@ -11,8 +11,8 @@ let
   # https://hub.docker.com/r/wahyd4/aria2-ui
   image = {
     name = "docker.io/wahyd4/aria2-ui";
-    tag = "6.5.0";
-    digest = "sha256:277bddfe600d6bab8295c7d79c33151574533e95241659600f2566e3cde93762";
+    tag = "6.6.0";
+    digest = "sha256:a0045f84030fa54720a7be3be76d1a05581bfa72c6475ca629eb72c4720b392d";
   };
 
   domain = "home.4384381.xyz";
