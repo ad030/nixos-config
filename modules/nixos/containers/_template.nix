@@ -81,7 +81,7 @@ in
         };
       };
 
-      # sops.secrets."" = {
+      # sops.secrets."${serviceName}/env" = {
       #   sopsFile = "${self}/secrets/containers.yaml";
       #   owner = serviceName;
       # };
@@ -135,7 +135,7 @@ in
               ];
               environment = { };
               environmentFile = [
-                # "${osConfig.sops.secrets."".path}"
+                # "${osConfig.sops.secrets."${serviceName}/env".path}"
               ];
               autoStart = true;
             };
