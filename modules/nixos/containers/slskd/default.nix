@@ -14,9 +14,11 @@ let
     digest = "sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "slskd.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "slskd.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 5030;
@@ -82,10 +84,10 @@ in
       };
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               extraConfig = auth.appendProtect "";
             };
@@ -93,13 +95,25 @@ in
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
       sops.secrets."slskd/env" = {
         sopsFile = "${self}/secrets/containers.yaml";
         owner = serviceName;
+      };
+      sops.secrets."slskd/ntfy-token" = {
+        sopsFile = "${self}/secrets/containers.yaml";
+        owner = serviceName;
+      };
+      # generate config file
+      sops.templates."slskd.yml" = {
+        owner = serviceName;
+        content = import ./_slskd-yml.nix {
+          domain = webui.domain;
+          ntfyToken = config.sops.placeholder."slskd/ntfy-token";
+        };
       };
 
       networking.firewall = {
@@ -119,7 +133,8 @@ in
       ...
     }:
     let
-      configurationYaml = ./slskd.yml;
+      # configurationYaml = ./slskd.yml;
+      configurationYaml = osConfig.sops.templates."slskd.yml".path;
     in
     {
       home.username = serviceName;
@@ -161,7 +176,8 @@ in
             };
             extraPodmanArgs = [
               "--group-add=keep-groups"
-              "--add-host=ntfy.home.4384381.xyz:host-gateway"
+              # for the slskd container to communicate with the ntfy container
+              "--add-host=ntfy.${webui.domain}:host-gateway"
             ];
             autoStart = true;
 
@@ -181,5 +197,4 @@ in
         };
       };
     };
-
 }

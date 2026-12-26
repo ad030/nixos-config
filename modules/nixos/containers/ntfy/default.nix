@@ -14,9 +14,11 @@ let
     digest = "sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "ntfy.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "ntfy.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8082;
@@ -60,18 +62,23 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               proxyWebsockets = true;
             };
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
+      };
+
+      sops.secrets."${serviceName}/env" = {
+        sopsFile = "${self}/secrets/containers.yaml";
+        owner = serviceName;
       };
     };
 
@@ -102,19 +109,31 @@ in
             user = "${toString osConfig.users.users.${serviceName}.uid}:${
               toString osConfig.users.groups.${serviceName}.gid
             }";
+            userNS = "keep-id";
             exec = "serve";
             ports = [
               "127.0.0.1:${toString ports.web}:8082/tcp"
             ];
             volumes = [
-              "${config.xdg.dataHome}/${serviceName}:/etc/ntfy"
-              "ntfy-cache:/var/cache/ntfy"
+              "${config.xdg.dataHome}/${serviceName}:/var/lib/ntfy"
             ];
             environment = {
-              NTFY_BASE_URL = "http://${subdomain}";
+              # https://docs.ntfy.sh/config/
+              NTFY_BASE_URL = "http://${webui.subdomain}";
               NTFY_LISTEN_HTTP = ":8082";
               NTFY_BEHIND_PROXY = "true";
+              NTFY_CACHE_FILE = "/var/lib/ntfy/cache.db";
+
+              NTFY_ENABLE_LOGIN = "true";
+
+              # access control
+              NTFY_AUTH_FILE = "/var/lib/ntfy/user.db";
+              NTFY_AUTH_DEFAULT_ACCESS = "deny-all";
+              NTFY_AUTH_ACCESS = "slskd:slskd-message:wo";
             };
+            environmentFile = [
+              "${osConfig.sops.secrets."${serviceName}/env".path}"
+            ];
             autoStart = true;
           };
         };
