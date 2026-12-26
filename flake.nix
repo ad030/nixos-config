@@ -21,9 +21,6 @@
     };
 
     # declarative flatpak tools
-    # d-flatpak = {
-    #   url = "github:in-a-dil-emma/declarative-flatpak/latest";
-    # };
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak/latest";
     };
@@ -74,6 +71,12 @@
     quickshell-config = {
       url = "github:ad030/quickshell-config";
       flake = false;
+    };
+
+    # virtual machines
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
