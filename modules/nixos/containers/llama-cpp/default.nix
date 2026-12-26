@@ -14,9 +14,11 @@ let
     digest = "sha256:7751a6c0dc3d019c231d42678abbb0fac1a13a24c17c956109ed27533139f280"; # sha256 hash
   };
 
-  domain = "home.4384381.xyz"; # base domain
-  subdomain = "llama.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz"; # base domain
+    subdomain = "llama.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 9931;
@@ -62,10 +64,10 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               extraConfig = auth.appendProtect "";
             };
@@ -73,7 +75,7 @@ in
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 

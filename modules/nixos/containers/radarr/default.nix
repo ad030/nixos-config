@@ -14,9 +14,11 @@ let
     digest = "sha256:adb6c09d6b729ea5e642c99cea35af72702ef476bf4763f153299ac5db9f0b4f";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "radarr.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "radarr.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 7878;
@@ -62,10 +64,10 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               proxyWebsockets = true;
               extraConfig = auth.appendProtect "";
@@ -74,7 +76,7 @@ in
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 

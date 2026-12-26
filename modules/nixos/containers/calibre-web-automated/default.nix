@@ -15,9 +15,11 @@ let
     digest = "sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "calibre.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "calibre.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8083;
@@ -67,19 +69,30 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
+              recommendedProxySettings = true;
+              extraConfig = auth.appendProtect ''
+                client_max_body_size 500M;
+              '';
+            };
+
+            # exempt from auth protection
+            "/opds" = {
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               extraConfig = ''
                 client_max_body_size 500M;
               '';
             };
+
+            "/tinyauth" = auth.locationConfig;
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 

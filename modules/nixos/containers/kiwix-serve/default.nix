@@ -14,9 +14,11 @@ let
     digest = "sha256:e478554a9920412eeb5ce1d73f24e4b28445ebed233187cdd03c623c32be46a5";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "kiwix.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "kiwix.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8084;
@@ -57,10 +59,10 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               extraConfig = auth.appendProtect "";
             };
@@ -68,7 +70,7 @@ in
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
     };

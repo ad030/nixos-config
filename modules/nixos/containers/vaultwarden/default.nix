@@ -14,9 +14,11 @@ let
     digest = "sha256:56a42f2a8c00a9cdc4ba9e4bcbbe752799d2fa602544b380aa487ca1013ff950";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "vaultwarden.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "vaultwarden.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8222;
@@ -55,17 +57,17 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               proxyWebsockets = true;
             };
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
@@ -106,11 +108,15 @@ in
               "${config.xdg.dataHome}/${serviceName}:/data"
             ];
             environment = {
-              DOMAIN = "https://${subdomain}";
+              DOMAIN = "https://${webui.subdomain}";
               ROCKET_LOG = "critical";
+              SIGNUPS_ALLOWED = "false";
+              EMAIL_TOKEN_SIZE = 6;
+              EMAIL_EXPIRATION_TIME = 600;
+              EMAIL_ATTEMPTS_LIMIT = 3;
             };
             environmentFile = [
-              "${osConfig.sops.secrets."vaultwarden/env".path}"
+              # "${osConfig.sops.secrets."vaultwarden/env".path}"
             ];
             autoStart = true;
           };

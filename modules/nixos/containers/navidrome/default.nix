@@ -14,9 +14,11 @@ let
     digest = "sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "navidrome.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "navidrome.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 4533;
@@ -62,10 +64,10 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               extraConfig = auth.appendProtect "";
             };
@@ -73,21 +75,21 @@ in
 
             # exempt from auth protection
             "/rest" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
             };
             "/auth" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
             };
             "/api" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
             };
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
@@ -134,7 +136,7 @@ in
               "${directories.music}:/music:ro"
             ];
             environment = {
-              ND_BASEURL = "http://${subdomain}";
+              ND_BASEURL = "http://${webui.subdomain}";
               ND_PORT = "4533";
               ND_DATAFOLDER = "/data";
               ND_MUSICFOLDER = "/music";

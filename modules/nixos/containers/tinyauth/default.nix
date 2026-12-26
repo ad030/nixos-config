@@ -14,9 +14,11 @@ let
     digest = "sha256:220aa235c76393a73fece831d7ba967b8698d3907fd8e3c4c952f699c7b142a5";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "tinyauth.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "tinyauth.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 3000;
@@ -60,16 +62,16 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
             };
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
@@ -110,7 +112,7 @@ in
             volumes = [
             ];
             environment = {
-              TINYAUTH_APPURL = "https://${subdomain}";
+              TINYAUTH_APPURL = "https://${webui.subdomain}";
               TINYAUTH_AUTH_SECURECOOKIE = "true";
             };
             environmentFile = [

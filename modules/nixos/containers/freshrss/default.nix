@@ -14,9 +14,11 @@ let
     digest = "sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "freshrss.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "freshrss.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8085;
@@ -61,10 +63,10 @@ in
       home-manager.users.${serviceName} = self.modules.homeManager."containers-${serviceName}";
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               extraConfig = auth.appendProtect "";
             };
@@ -78,7 +80,7 @@ in
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
@@ -148,7 +150,7 @@ in
               # nix complains about multiline string here
               FRESHRSS_INSTALL = lib.concatStringsSep " " [
                 "--api-enabled"
-                "--base-url https://${subdomain}"
+                "--base-url https://${webui.subdomain}"
                 "--default-user admin"
                 "--language en"
               ];

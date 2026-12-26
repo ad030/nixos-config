@@ -14,9 +14,11 @@ let
     digest = "sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9"; # sha256 hash
   };
 
-  domain = "home.4384381.xyz"; # base domain
-  subdomain = "paperless.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz"; # base domain
+    subdomain = "paperless.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8010;
@@ -63,22 +65,20 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               proxyWebsockets = true;
               extraConfig = ''
                 client_max_body_size 500M;
               '';
-              # extraConfig = auth.appendProtect "";
             };
-            # "/tinyauth" = auth.locationConfig;
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
@@ -169,7 +169,7 @@ in
               environment = {
                 PAPERLESS_REDIS = "redis://broker:6379";
                 PAPERLESS_DBENGINE = "sqlite";
-                PAPERLESS_URL = "https://${subdomain}";
+                PAPERLESS_URL = "https://${webui.subdomain}";
                 PAPERLESS_TIME_ZONE = "America/Toronto";
                 PAPERLESS_FILENAME_FORMAT = "{{ created_year }}/{{ correspondent }}/{{ doc_pk }} {{ title }}";
               };

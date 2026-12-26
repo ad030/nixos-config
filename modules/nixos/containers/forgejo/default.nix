@@ -15,9 +15,11 @@ let
     digest = "sha256:5ef02fbcf22beef56b8c844952ffad58cfe177b6f98e46e6abb5df90b88dc8d3";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "forgejo.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "forgejo.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8094;
@@ -62,10 +64,10 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               # extraConfig = auth.appendProtect "";
             };
@@ -73,7 +75,7 @@ in
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
@@ -124,9 +126,9 @@ in
               USER_UID = 1000;
               USER_GID = 1000;
 
-              FORGEJO__server__DOMAIN = subdomain;
-              FORGEJO__server__SSH_DOMAIN = subdomain;
-              FORGEJO__server__ROOT_URL = "https://${subdomain}";
+              FORGEJO__server__DOMAIN = webui.subdomain;
+              FORGEJO__server__SSH_DOMAIN = webui.subdomain;
+              FORGEJO__server__ROOT_URL = "https://${webui.subdomain}";
             };
             autoStart = true;
           };

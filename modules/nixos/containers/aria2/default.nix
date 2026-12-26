@@ -15,9 +15,11 @@ let
     digest = "sha256:a0045f84030fa54720a7be3be76d1a05581bfa72c6475ca629eb72c4720b392d";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "aria2.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "aria2.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8098;
@@ -63,25 +65,29 @@ in
       ];
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
               proxyWebsockets = true;
               extraConfig = auth.appendProtect "";
             };
             "/jsonrpc" = {
-              proxyPass = "${backend}/jsonrpc";
+              proxyPass = "${webui.backend}/jsonrpc";
               recommendedProxySettings = true;
               proxyWebsockets = true;
-              # extraConfig = auth.appendProtect "";
+              extraConfig = ''
+                allow 192.168.8.0/24;  # LAN subnet
+                allow 10.100.0.0/24;   # wireguard subnet
+                deny all;
+              '';
             };
             "/tinyauth" = auth.locationConfig;
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
@@ -96,6 +102,16 @@ in
           group = "media";
           mode = "2775";
         };
+      };
+
+      networking.firewall = {
+        allowedTCPPorts = [ ];
+        allowedUDPPorts = [ ];
+        # open ports to lan and wireguard interfaces
+        interfaces = lib.genAttrs (interfaces.lan ++ interfaces.wg) (_: {
+          allowedTCPPorts = [ ];
+          allowedUDPPorts = [ ];
+        });
       };
     };
 
@@ -136,7 +152,7 @@ in
             environment = {
               PUID = toString osConfig.users.users.${serviceName}.uid;
               PGID = toString osConfig.users.groups.${serviceName}.gid;
-              DOMAIN = "http://${subdomain}";
+              DOMAIN = "http://${webui.subdomain}";
               ARIA2_EXTERNAL_PORT = "443";
               ENABLE_FILEBROWSER = "false";
               ENABLE_RCLONE = "false";

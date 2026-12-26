@@ -14,9 +14,11 @@ let
     digest = "sha256:75ecbb1c89ab7b0a21c4bde40b4820e4f1649d2d56d83b91913422155e8d2a5f";
   };
 
-  domain = "home.4384381.xyz";
-  subdomain = "qbittorrent.${domain}";
-  backend = "http://127.0.0.1:${toString ports.web}";
+  webui = {
+    domain = "home.4384381.xyz";
+    subdomain = "qbittorrent.${webui.domain}";
+    backend = "http://127.0.0.1:${toString ports.web}";
+  };
 
   ports = {
     web = 8090;
@@ -86,18 +88,18 @@ in
       };
 
       services.nginx.virtualHosts = {
-        ${subdomain} = {
+        ${webui.subdomain} = {
           locations = {
             "/" = {
-              proxyPass = backend;
+              proxyPass = webui.backend;
               recommendedProxySettings = true;
-              # extraConfig = auth.appendProtect "";
+              extraConfig = auth.appendProtect "";
             };
-            # "/tinyauth" = auth.locationConfig;
+            "/tinyauth" = auth.locationConfig;
           };
 
           forceSSL = true;
-          useACMEHost = domain;
+          useACMEHost = webui.domain;
         };
       };
 
