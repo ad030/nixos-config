@@ -49,6 +49,8 @@
         bat
         btop
         htop
+        openssl
+        mkpasswd
 
         lshw
 
