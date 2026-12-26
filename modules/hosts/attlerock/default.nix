@@ -50,7 +50,7 @@ in
 
       containers-ddns-updater
 
-      containers-llama-cpp
+      # containers-llama-cpp
 
       containers-paperless
 
