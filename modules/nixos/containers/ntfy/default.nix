@@ -10,8 +10,8 @@ let
   # https://hub.docker.com/r/binwiederhier/ntfy
   image = {
     name = "docker.io/binwiederhier/ntfy";
-    tag = "v2.38.4";
-    digest = "sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559";
+    tag = "v2.41.0";
+    digest = "sha256:08ef0c00ff7d0d6b2bbd706944fdd3e0da30f317905426ffbc76c3d73d33cb90";
   };
 
   webui = {
